@@ -16,7 +16,6 @@ export default function PathLine({ path, tileSize, boardRef }) {
   const boardEl = boardRef.current
   const boardRect = boardEl.getBoundingClientRect()
 
-  // 计算每个路径点的像素坐标（相对于棋盘）
   const points = path.map(p => {
     const cellEl = boardEl.querySelector(`[data-cell="${p.r}-${p.c}"]`)
     if (cellEl) {
@@ -26,7 +25,6 @@ export default function PathLine({ path, tileSize, boardRef }) {
         y: cellRect.top - boardRect.top + cellRect.height / 2,
       }
     }
-    // fallback: 用 tileSize 估算
     return {
       x: p.c * tileSize + tileSize / 2,
       y: p.r * tileSize + tileSize / 2,
@@ -42,7 +40,6 @@ export default function PathLine({ path, tileSize, boardRef }) {
       className="absolute inset-0 pointer-events-none z-20"
       style={{ width: '100%', height: '100%' }}
     >
-      {/* Glow 效果 */}
       <defs>
         <filter id="glow">
           <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -55,22 +52,20 @@ export default function PathLine({ path, tileSize, boardRef }) {
       <path
         d={pathD}
         fill="none"
-        stroke="#60A5FA"
+        stroke="#D4A574"
         strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
         filter="url(#glow)"
-        opacity="0.8"
+        opacity="0.7"
         strokeDasharray="1000"
         strokeDashoffset="0"
-        style={{
-          animation: 'pathDraw 0.3s ease-out forwards',
-        }}
+        style={{ animation: 'pathDraw 0.3s ease-out forwards' }}
       />
       <path
         d={pathD}
         fill="none"
-        stroke="#93C5FD"
+        stroke="#E8C4A0"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

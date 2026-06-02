@@ -1,28 +1,24 @@
-import { useCallback, useRef } from 'react'
+import { useCallback } from 'react'
 import { findPath, findHintPair } from '../utils/pathFinder'
 
 export function useGameLogic(state, dispatch) {
-  const comboTimerRef = useRef(null)
-
   const handleTileClick = useCallback((r, c) => {
     const { grid, selected, isAnimating, gameState } = state
     if (gameState !== 'playing' || isAnimating) return
     if (!grid[r][c] || grid[r][c].matched) return
 
     if (!selected) {
-      // 选中第一个 tile
       dispatch({ type: 'SELECT', payload: { r, c } })
       return
     }
 
     if (selected.r === r && selected.c === c) {
-      // 取消选中
       dispatch({ type: 'DESELECT' })
       return
     }
 
-    // 检查是否相同 emoji
-    if (grid[selected.r][selected.c].emoji !== grid[r][c].emoji) {
+    // 检查是否相同图片
+    if (grid[selected.r][selected.c].imageId !== grid[r][c].imageId) {
       dispatch({ type: 'MISMATCH', payload: { r, c } })
       return
     }

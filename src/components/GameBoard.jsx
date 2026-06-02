@@ -48,12 +48,17 @@ export default function GameBoard({ grid, rows, cols, selected, hintPair, mismat
     <div className="relative flex items-center justify-center p-4">
       <div
         ref={boardRef}
-        className="relative grid gap-0.5 bg-white/30 backdrop-blur-sm rounded-2xl p-2 shadow-inner border border-white/40"
+        className="relative grid gap-0.5 rounded-2xl p-2"
         style={{
           gridTemplateColumns: `repeat(${cols}, ${tileSize}px)`,
           gridTemplateRows: `repeat(${rows}, ${tileSize}px)`,
           width: boardWidth + 16,
           height: boardHeight + 16,
+          background: 'rgba(255, 248, 240, 0.6)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          border: '1.5px solid rgba(255, 220, 190, 0.4)',
+          boxShadow: 'inset 0 2px 8px rgba(180, 130, 90, 0.06), 0 8px 32px rgba(180, 130, 90, 0.1)',
         }}
       >
         {grid.map((row, r) =>
@@ -93,7 +98,7 @@ export default function GameBoard({ grid, rows, cols, selected, hintPair, mismat
             className="absolute pointer-events-none animate-bounce-in z-30"
             style={{ left: popup.x, top: popup.y }}
           >
-            <span className="text-xl font-black text-amber-500 drop-shadow-lg">
+            <span className="text-xl font-black drop-shadow-lg" style={{ color: '#D4A574' }}>
               +{popup.score}
             </span>
           </div>

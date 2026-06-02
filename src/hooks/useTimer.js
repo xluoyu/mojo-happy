@@ -10,25 +10,29 @@ export function useTimer(initialTime, onTimeUp) {
     onTimeUpRef.current = onTimeUp
   }, [onTimeUp])
 
+  // 只依赖 isRunning，不依赖 timeLeft
   useEffect(() => {
-    if (isRunning && timeLeft > 0) {
-      intervalRef.current = setInterval(() => {
-        setTimeLeft(prev => {
-          if (prev <= 1) {
-            clearInterval(intervalRef.current)
-            setIsRunning(false)
-            onTimeUpRef.current?.()
-            return 0
-          }
-          return prev - 1
-        })
-      }, 1000)
+    if (!isRunning) {
+      if (intervalRef.current) clearInterval(intervalRef.current)
+      return
     }
+
+    intervalRef.current = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          clearInterval(intervalRef.current)
+          setIsRunning(false)
+          onTimeUpRef.current?.()
+          return 0
+        }
+        return prev - 1
+      })
+    }, 1000)
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
-  }, [isRunning, timeLeft])
+  }, [isRunning])
 
   const start = useCallback(() => setIsRunning(true), [])
   const pause = useCallback(() => {
@@ -36,10 +40,10 @@ export function useTimer(initialTime, onTimeUp) {
     if (intervalRef.current) clearInterval(intervalRef.current)
   }, [])
   const reset = useCallback((newTime) => {
-    setTimeLeft(newTime ?? initialTime)
-    setIsRunning(false)
     if (intervalRef.current) clearInterval(intervalRef.current)
-  }, [initialTime])
+    setTimeLeft(newTime)
+    setIsRunning(false)
+  }, [])
 
   const minutes = Math.floor(timeLeft / 60)
   const seconds = timeLeft % 60

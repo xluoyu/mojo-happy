@@ -13,6 +13,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  background: #FFF5EB;
 }
 
 /* 路径绘制动画 */
@@ -25,9 +26,9 @@ body {
   }
 }
 
-/* 选中卡片的光晕效果 */
+/* 选中卡片的光晕效果 - 暖色调 */
 .tile-selected {
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5), 0 0 20px rgba(96, 165, 250, 0.3);
+  box-shadow: 0 0 0 3px rgba(255, 160, 100, 0.5), 0 0 20px rgba(255, 160, 100, 0.3);
 }
 
 /* 匹配成功时的粒子散射 */
@@ -53,7 +54,40 @@ html {
 
 /* 移除默认焦点轮廓，用自定义样式 */
 *:focus-visible {
-  outline: 2px solid rgba(96, 165, 250, 0.6);
+  outline: 2px solid rgba(255, 160, 100, 0.6);
   outline-offset: 2px;
   border-radius: 8px;
+}
+
+/* 漂移动画 */
+@keyframes driftRight {
+  0% { transform: translateX(-120px); }
+  100% { transform: translateX(calc(100vw + 120px)); }
+}
+
+@keyframes driftLeft {
+  0% { transform: translateX(calc(100vw + 120px)); }
+  100% { transform: translateX(-120px); }
+}
+
+@keyframes driftDiagonal {
+  0% { transform: translate(-120px, 0); }
+  25% { transform: translate(25vw, -30px); }
+  50% { transform: translate(50vw, 10px); }
+  75% { transform: translate(75vw, -20px); }
+  100% { transform: translate(calc(100vw + 120px), 0); }
+}
+
+@keyframes driftSlow {
+  0% { transform: translate(-120px, 0) rotate(0deg); }
+  50% { transform: translate(50vw, -15px) rotate(8deg); }
+  100% { transform: translate(calc(100vw + 120px), 0) rotate(0deg); }
+}
+
+/* 温暖的玻璃态卡片 */
+.glass-warm {
+  background: rgba(255, 252, 248, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 220, 190, 0.5);
 }

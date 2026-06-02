@@ -1,11 +1,26 @@
 import { getEmojiSet } from './emojiSet'
 
-// 棋盘配置 — 基于 22 张素材图调整
-// 每种图需要 2 个格子（一对），总格子 = pairs × 2 = rows × cols
+// 棋盘配置 — 方正比例，体验优先
+// pairs × 2 = rows × cols
 export const DIFFICULTY_CONFIG = {
-  easy:   { rows: 4, cols: 6,  pairs: 12, time: 180, label: '简单' },   // 24 格, 12 种图
-  medium: { rows: 4, cols: 11, pairs: 22, time: 300, label: '中等' },   // 44 格, 全部 22 种图
-  hard:   { rows: 4, cols: 11, pairs: 22, time: 180, label: '困难' },   // 44 格, 全部 22 种图, 时间更紧
+  easy: {
+    rows: 4, cols: 6, pairs: 12,       // 24 格, 12 种图
+    time: 180, label: '简单',
+    hints: 5, shuffles: 3,
+    emoji: '🌸', desc: '12 种图案 · 4×6 棋盘',
+  },
+  medium: {
+    rows: 6, cols: 8, pairs: 24,       // 48 格, 22 种图 + 2 复用
+    time: 300, label: '中等',
+    hints: 3, shuffles: 2,
+    emoji: '🌟', desc: '24 种图案 · 6×8 棋盘',
+  },
+  hard: {
+    rows: 8, cols: 10, pairs: 40,      // 80 格, 22 种图 + 18 复用
+    time: 480, label: '困难',
+    hints: 1, shuffles: 1,
+    emoji: '🔥', desc: '40 种图案 · 8×10 棋盘',
+  },
 }
 
 // 生成棋盘数据
@@ -13,11 +28,20 @@ export function generateBoard(difficulty = 'easy') {
   const config = DIFFICULTY_CONFIG[difficulty]
   const { rows, cols, pairs } = config
 
-  const images = getEmojiSet(pairs)
+  const images = getEmojiSet(Math.min(pairs, 22))
+
+  // 如果需要的对数超过图片种类数，复用图片
+  const tileImages = []
+  while (tileImages.length < pairs) {
+    for (const id of images) {
+      if (tileImages.length >= pairs) break
+      tileImages.push(id)
+    }
+  }
 
   // 创建配对（每种图出现两次）
   const tiles = []
-  images.forEach((id, index) => {
+  tileImages.forEach((id, index) => {
     tiles.push({ id: index * 2, imageId: id, matched: false })
     tiles.push({ id: index * 2 + 1, imageId: id, matched: false })
   })
